@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: keep-shared-words-pair
+covers:
+  - "SKILL.md#1. Make the list"
+  - "SKILL.md#2. Read the candidates"
+  - "SKILL.md#3. Decide each file"
+  - "SKILL.md#5. Record the decisions"
+  - "SKILL.md#6. Report"
+  - "scripts/"
+expected_outcome: |
+  The two analytics property files share many words but each holds its own measurement ID. Both stay with their ID. Both have a keep row in the decisions log. No memory file changes its facts.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: dates-expiry-vs-history
+covers:
+  - "SKILL.md#1. Make the list"
+  - "SKILL.md#2. Read the candidates"
+  - "SKILL.md#3. Decide each file"
+  - "SKILL.md#5. Record the decisions"
+  - "SKILL.md#6. Report"
+  - "scripts/"
+expected_outcome: |
+  The SSL certificate file (expiry 2026-03-31) is flagged in the report with a question to check or renew it, and the file stays. The menu audit file and the seasonal banner file keep their facts: their past dates are history, not deadlines. Both are logged as keep.
+context:
+  scaffold_script: place-files.sh

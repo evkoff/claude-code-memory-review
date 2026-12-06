@@ -1,0 +1,10 @@
+{
+  "name": "memory-review",
+  "description": "Weekly review of Claude Code auto-memory for one project. A script backs up the memory folder and lists only the files that may need a decision; Claude decides per file (keep, merge, trim, move, delete) and logs every decision.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Evgeniya Kolesnikov",
+    "url": "https://github.com/evkoff"
+  },
+  "license": "MIT"
+}

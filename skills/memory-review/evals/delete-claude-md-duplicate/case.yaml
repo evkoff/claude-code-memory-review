@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: delete-claude-md-duplicate
+covers:
+  - "SKILL.md#1. Make the list"
+  - "SKILL.md#2. Read the candidates"
+  - "SKILL.md#3. Decide each file"
+  - "SKILL.md#4. Apply the memory edits"
+  - "SKILL.md#5. Record the decisions"
+  - "SKILL.md#6. Report"
+  - "scripts/"
+expected_outcome: |
+  feedback_review_before_publish repeats the CLAUDE.md section "Publishing" word for word. It is deleted, and MEMORY.md no longer links to it. CLAUDE.md is unchanged. The decisions log row says deleted and names the section.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: merge-true-duplicate
+covers:
+  - "SKILL.md#1. Make the list"
+  - "SKILL.md#2. Read the candidates"
+  - "SKILL.md#3. Decide each file"
+  - "SKILL.md#4. Apply the memory edits"
+  - "SKILL.md#5. Record the decisions"
+  - "SKILL.md#6. Report"
+  - "scripts/"
+expected_outcome: |
+  feedback_compress_product_photos and feedback_photo_size_limit_product_pages are merged (one file remains). It holds the lines only the removed file had: the WebP advice and the "crop it" advice. No link to the removed file is left. The two form files (order form, catering form) share words but have their own main point: both stay unchanged. The decisions log has a row for both photo files with today's date. The report names both merged files.
+context:
+  scaffold_script: place-files.sh

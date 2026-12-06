@@ -1,0 +1,8 @@
+- [Who edits the bakery site: one content editor and one developer](user_team_roles.md)
+- [Keep answers short and in plain words](feedback_answers_short_plain.md)
+- [Where the delivery zones are stored](reference_delivery_zones_file.md)
+- [Every product page shows allergen labels](feedback_allergen_labels_always.md)
+- [Online ordering: pickup and local delivery only, no shipping](project_online_ordering_scope.md)
+- [How to preview an unpublished page in the CMS](reference_cms_preview_links.md)
+- [Always have a second person review a page before publishing](feedback_review_before_publish.md)
+- [Which account holds the domain](reference_domain_registrar_account.md)
