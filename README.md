@@ -1,4 +1,4 @@
-# memory-review
+# claude-code-memory-review
 
 A Claude Code skill that reviews the auto-memory folder of one project, once a week. A script backs up the folder and lists only the files that may need a decision. Claude then decides per file: keep, merge, trim, move or delete.
 
@@ -39,15 +39,15 @@ A file with a row in the log is skipped by the next review, until it changes.
 As a plugin, inside Claude Code:
 
 ```
-/plugin marketplace add evkoff/memory-review
+/plugin marketplace add evkoff/claude-code-memory-review
 /plugin install memory-review@memory-review
 ```
 
 Or copy the skill folder:
 
 ```
-git clone https://github.com/evkoff/memory-review
-cp -r memory-review/skills/memory-review ~/.claude/skills/
+git clone https://github.com/evkoff/claude-code-memory-review
+cp -r claude-code-memory-review/skills/memory-review ~/.claude/skills/
 ```
 
 The script needs Python 3 and uses only the standard library.
