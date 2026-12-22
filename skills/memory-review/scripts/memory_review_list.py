@@ -207,6 +207,11 @@ def build(memory, project, decisions, since, pair_t, rule_t, today):
         due = {d for d in dates_in(text) if r["mod"] < d < today}
         for m in DEADLINE.finditer(text):
             due |= {d for d in dates_in(m.group(1)) if d < today}
+        # A file judged on or after its last change was already decided for these dates:
+        # only a date that passed after that review is new.
+        j = judged.get(r["name"], dt.date.min)
+        if j >= r["mod"]:
+            due = {d for d in due if d > j}
         if due:
             due = sorted(due)
             # The lines around each past date, so the review reads a line, not the file.
@@ -287,9 +292,11 @@ def self_test():
         assert any(r["name"] == "c_tests_once" for _, r, _ in near), "CLAUDE.md duplicate missed"
         assert orphans == ["e_unlinked.md"] and dead == ["gone_file.md"], f"index: {orphans} {dead}"
         # A judged, unchanged file drops out of the fresh set.
-        dec.write_text(f"| `e_unlinked` | {dt.date.today()} | keep |\n")
-        _, c2, *_ = build(mem, proj, dec, dt.date(2000, 1, 1), PAIR, RULE, dt.date.today())
-        assert c2["fresh"] == c["fresh"] - 1, f"judged file not skipped: {c2['fresh']} vs {c['fresh']}"
+        # A file with a past deadline, judged after its last change, does not come back in the past-date section.
+        dec.write_text(f"| `e_unlinked` | {dt.date.today()} | keep |\n| `d_export` | {dt.date.today()} | flag |\n")
+        _, c2, _, stale2, *_ = build(mem, proj, dec, dt.date(2000, 1, 1), PAIR, RULE, dt.date.today())
+        assert c2["fresh"] == c["fresh"] - 2, f"judged file not skipped: {c2['fresh']} vs {c['fresh']}"
+        assert not any(r["name"] == "d_export" for r, _, _ in stale2), "judged file with past date listed again"
         # Backup goes to backups/<date>/memory, then memory-2.
         data = proj / ".claude/memory-review"
         b1, b2 = backup(mem, data, dt.date.today()), backup(mem, data, dt.date.today())
